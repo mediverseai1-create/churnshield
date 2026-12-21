@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import InsightButton from "@/components/InsightButton";
 import { healthScore, riskLevel, type Account } from "@/lib/health";
 
 async function addAccount(fd: FormData) {
@@ -48,13 +49,14 @@ export default async function Accounts({ searchParams }: { searchParams: Promise
       <form className="mt-6"><input name="q" defaultValue={q} placeholder="Search accounts…" className={`${f} w-64`} /></form>
       <div className="mt-4 overflow-x-auto rounded-2xl bg-white shadow">
         <table className="w-full text-left text-sm">
-          <thead className="text-slate-500"><tr>{["Account", "ARR", "Renewal", "Health", "Status", ""].map((h) => <th key={h} className="p-4">{h}</th>)}</tr></thead>
+          <thead className="text-slate-500"><tr>{["Account", "ARR", "Renewal", "Health", "Status", "AI", ""].map((h) => <th key={h} className="p-4">{h}</th>)}</tr></thead>
           <tbody>
-            {accounts.length === 0 && <tr><td colSpan={6} className="p-6 text-slate-500">No accounts found.</td></tr>}
+            {accounts.length === 0 && <tr><td colSpan={7} className="p-6 text-slate-500">No accounts found.</td></tr>}
             {accounts.map((a) => { const s = healthScore(a); const r = riskLevel(s); return (
               <tr key={a.id} className="border-t border-slate-100">
                 <td className="p-4 font-medium">{a.name}</td><td className="p-4">${Number(a.arr).toLocaleString()}</td><td className="p-4">{a.renewal_date ?? "—"}</td>
                 <td className="p-4">{s}%</td><td className="p-4"><span className={`rounded-full px-3 py-1 text-xs font-semibold ${badge[r]}`}>{r}</span></td>
+                <td className="p-4"><InsightButton accountId={a.id} /></td>
                 <td className="p-4"><form action={removeAccount}><input type="hidden" name="id" value={a.id} /><button className="text-red-600">Remove</button></form></td>
               </tr>); })}
           </tbody>
