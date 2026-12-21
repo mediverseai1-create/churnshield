@@ -12,13 +12,13 @@ export default function AuthForm({ mode, configured, initialError }: { mode: Mod
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState<{ type: "error" | "ok"; text: string } | null>(
-    initialError ? { type: "error", text: initialError === "not_configured" ? "Authentication is not configured on this server yet." : "Sign-in link was invalid or expired." } : null
+    initialError ? { type: "error", text: initialError === "not_configured" ? "Sign in is temporarily unavailable. Please try again shortly." : "This link is invalid or has expired. Request a new one." } : null
   );
   const [busy, setBusy] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!configured) return setMsg({ type: "error", text: "Authentication is not configured on this server yet." });
+    if (!configured) return setMsg({ type: "error", text: "Sign in is temporarily unavailable. Please try again shortly." });
     setBusy(true); setMsg(null);
     const supabase = createClient();
     const origin = window.location.origin;

@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
   const key = process.env.GEMINI_API_KEY;
-  if (!key) return NextResponse.json({ error: "AI is not configured on this server" }, { status: 503 });
+  if (!key) return NextResponse.json({ error: "AI analysis is temporarily unavailable" }, { status: 503 });
 
   const body = await request.json().catch(() => null);
   const id = typeof body?.accountId === "string" ? body.accountId : "";

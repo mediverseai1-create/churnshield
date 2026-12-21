@@ -1,27 +1,30 @@
-export const products = [
-  { slug: "core", name: "ChurnShield Core", tag: "Retention & expansion", body: "Health scores, risk alerts and playbooks for every account in one workspace." },
-  { slug: "signal", name: "Signal AI", tag: "Early-warning engine", body: "Turns scattered customer activity into scored risk and a recommended next step." },
-  { slug: "managed", name: "Managed Renewals", tag: "AI-native renewal service", body: "Specialists and agents who run renewal motions on your behalf." },
-  { slug: "academy", name: "Academy", tag: "Customer education", body: "Courses, certifications and guides that make customers self-sufficient." },
-  { slug: "guides", name: "In-App Guides", tag: "Product experience", body: "Tours, checklists and nudges that appear where customers actually work." },
-  { slug: "community", name: "Community", tag: "Customer community hub", body: "A branded space where customers help each other and share what works." },
+export const modules = [
+  { slug: "health", name: "Account Health Engine", tag: "Scoring", body: "Scores every account from 0 to 100 using product usage, seat adoption and support load. The scoring is deterministic and auditable, so every number traces back to its inputs." },
+  { slug: "analyst", name: "AI Risk Analyst", tag: "AI analysis", body: "Reads each account's signals and writes the diagnosis: what is driving risk, which factors matter most and which action to take first." },
+  { slug: "exposure", name: "Revenue Exposure View", tag: "Quantification", body: "Rolls account risk up into ARR at risk, so leadership sees the dollar value of churn exposure and where to intervene." },
+  { slug: "renewals", name: "Renewal Register", tag: "Prioritization", body: "Holds every contract and renewal date beside its health score, so at-risk revenue reaches the front of the queue before the deadline." },
 ];
-export const stages = [
-  { id: "onboarding", name: "Onboarding", line: "Make kickoff feel like a continuation, not a restart.", detail: "Track setup milestones, flag stalled implementations and give new admins a guided path to first value." },
-  { id: "adoption", name: "Adoption", line: "Catch stuck users before they go quiet.", detail: "See feature usage by account and role, then trigger help the moment adoption stalls." },
-  { id: "engagement", name: "Engagement", line: "See who is leaning in and who is drifting.", detail: "Combine product, support and email signals into one engagement picture per customer." },
-  { id: "learning", name: "Learning", line: "Close the gap between shipped and understood.", detail: "Recommend courses and guides based on what each person is trying to do." },
-  { id: "renewal", name: "Renewal", line: "Spot the warning signs well before renewal day.", detail: "Forecast renewals, surface at-risk contracts early and assign the right playbook automatically." },
-  { id: "expansion", name: "Expansion", line: "Find the growth already hiding in your base.", detail: "Identify accounts with rising usage and unmet needs, and hand reps a clear upsell brief." },
+export const solutions = [
+  { id: "revenue", name: "Protect recurring revenue", line: "Know which ARR is exposed, and why.", detail: "The engine quantifies at-risk ARR across your book and the AI Risk Analyst explains the drivers behind each flagged account." },
+  { id: "renewals", name: "Prioritize the renewal queue", line: "Put the contracts that matter first.", detail: "Renewal dates and health scores sit together, so teams work the accounts where intervention changes the outcome." },
+  { id: "operations", name: "Direct customer success operations", line: "Replace gut feel with ranked evidence.", detail: "Every account carries a transparent score and an AI-written next step, giving operators a consistent basis for decisions." },
+  { id: "leadership", name: "Brief executives with confidence", line: "One view of retention risk in dollars.", detail: "Average health, total ARR and ARR at risk are computed from live account data, ready for revenue and finance reviews." },
 ];
-export const outcomes = [
-  { stat: "3x", label: "faster time to first value", quote: "Guided onboarding took the guesswork out of week one. New admins now reach a working setup without a call.", who: "Maya Collins", role: "Head of Customer Success, sample customer" },
-  { stat: "12pp", label: "lift in onboarding completion", quote: "Our small team now supports far more accounts because the right nudge reaches each user automatically.", who: "Daniel Okafor", role: "VP Customer Experience, sample customer" },
-  { stat: "9%", label: "higher gross revenue retention", quote: "Risk shows up weeks earlier, so we are saving accounts instead of writing post-mortems.", who: "Priya Raman", role: "Chief Customer Officer, sample customer" },
+export const steps = [
+  { n: "01", title: "Load account data", body: "Record ARR, renewal date, product logins, seat adoption and open support tickets for each account." },
+  { n: "02", title: "The engine scores risk", body: "A deterministic model converts those inputs into a health score and a risk tier, and totals the ARR exposed." },
+  { n: "03", title: "AI explains and recommends", body: "The AI Risk Analyst reads the account facts and returns a diagnosis, the main risk factors and the next actions." },
+];
+export const glossary = [
+  ["Gross revenue retention (GRR)", "The share of recurring revenue kept from existing customers over a period, excluding expansion. It measures how much revenue you lose."],
+  ["Net revenue retention (NRR)", "Recurring revenue from existing customers after churn, contraction and expansion. Above 100 percent means the installed base grows on its own."],
+  ["Health score", "A single number that summarizes how likely an account is to renew, built from usage, adoption and support signals."],
+  ["ARR at risk", "The annual recurring revenue held by accounts whose health score falls in the at-risk tier."],
+  ["Seat adoption", "Seats actively used divided by seats purchased. Low adoption is one of the earliest signs of future churn."],
+  ["Churn", "Revenue or customers lost in a period because contracts were cancelled or not renewed."],
 ];
 export const footerCols = [
-  { title: "Platform", links: [["Churn Platform", "/platform"], ["ChurnShield Core", "/platform#core"], ["Signal AI", "/platform#signal"], ["Managed Renewals", "/platform#managed"], ["Academy", "/platform#academy"], ["In-App Guides", "/platform#guides"], ["Community", "/platform#community"], ["Pricing", "/pricing"]] },
-  { title: "Solutions", links: [["Onboarding", "/solutions#onboarding"], ["Adoption", "/solutions#adoption"], ["Engagement", "/solutions#engagement"], ["Learning", "/solutions#learning"], ["Renewal", "/solutions#renewal"], ["Expansion", "/solutions#expansion"]] },
-  { title: "Resources", links: [["Resource library", "/resources"], ["Customer stories", "/resources#stories"], ["Guides", "/resources#guides"], ["Glossary", "/resources#glossary"], ["Blog", "/resources#blog"], ["Webinars", "/resources#events"]] },
-  { title: "Company", links: [["About us", "/about"], ["Contact", "/contact"], ["Careers", "/about#careers"], ["Sign in", "/login"]] },
+  { title: "Platform", links: [["Account Health Engine", "/platform#health"], ["AI Risk Analyst", "/platform#analyst"], ["Revenue Exposure View", "/platform#exposure"], ["Renewal Register", "/platform#renewals"]] },
+  { title: "Solutions", links: [["Protect recurring revenue", "/solutions#revenue"], ["Prioritize renewals", "/solutions#renewals"], ["Customer success operations", "/solutions#operations"], ["Executive reporting", "/solutions#leadership"]] },
+  { title: "Company", links: [["Pricing", "/pricing"], ["Glossary", "/resources"], ["About", "/about"], ["Sign in", "/login"], ["Create account", "/signup"]] },
 ];

@@ -54,7 +54,7 @@ export default async function Accounts({ searchParams }: { searchParams: Promise
             {accounts.length === 0 && <tr><td colSpan={7} className="p-6 text-slate-500">No accounts found.</td></tr>}
             {accounts.map((a) => { const s = healthScore(a); const r = riskLevel(s); return (
               <tr key={a.id} className="border-t border-slate-100">
-                <td className="p-4 font-medium">{a.name}</td><td className="p-4">${Number(a.arr).toLocaleString()}</td><td className="p-4">{a.renewal_date ?? "—"}</td>
+                <td className="p-4 font-medium">{a.name}</td><td className="p-4">${Number(a.arr).toLocaleString()}</td><td className="p-4">{a.renewal_date ?? "None"}</td>
                 <td className="p-4">{s}%</td><td className="p-4"><span className={`rounded-full px-3 py-1 text-xs font-semibold ${badge[r]}`}>{r}</span></td>
                 <td className="p-4"><InsightButton accountId={a.id} /></td>
                 <td className="p-4"><form action={removeAccount}><input type="hidden" name="id" value={a.id} /><button className="text-red-600">Remove</button></form></td>

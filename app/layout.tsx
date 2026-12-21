@@ -5,8 +5,8 @@ import "./globals.css";
 const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "ChurnShield — Customer retention platform",
-  description: "ChurnShield helps your team and AI agents spot churn risk early and grow every account.",
+  title: "ChurnShield: AI-native revenue retention for B2B",
+  description: "ChurnShield is the AI engine that scores account health, quantifies ARR at risk and recommends the next action for B2B revenue teams.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
