@@ -18,3 +18,7 @@ create policy "owner select" on public.accounts for select using (owner_id = aut
 create policy "owner insert" on public.accounts for insert with check (owner_id = auth.uid());
 create policy "owner update" on public.accounts for update using (owner_id = auth.uid()) with check (owner_id = auth.uid());
 create policy "owner delete" on public.accounts for delete using (owner_id = auth.uid());
+
+-- Table privileges for the API roles (RLS still restricts rows to their owner).
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.accounts to authenticated;

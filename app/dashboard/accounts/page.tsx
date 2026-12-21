@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import InsightButton from "@/components/InsightButton";
 import { healthScore, riskLevel, type Account } from "@/lib/health";
@@ -9,11 +10,12 @@ async function addAccount(fd: FormData) {
   const name = String(fd.get("name") ?? "").trim().slice(0, 120);
   if (!name) return;
   const supabase = await createClient();
-  await supabase.from("accounts").insert({
+  const { error } = await supabase.from("accounts").insert({
     name, contact_email: String(fd.get("contact_email") ?? "").trim() || null,
     arr: Math.max(0, Number(fd.get("arr")) || 0), renewal_date: String(fd.get("renewal_date") ?? "") || null,
     logins_30d: num("logins_30d"), open_tickets: num("open_tickets"), seats_used: num("seats_used"), seats_total: num("seats_total", 1),
   });
+  if (error) redirect("/dashboard/accounts?error=save");
   revalidatePath("/dashboard", "layout");
 }
 async function removeAccount(fd: FormData) {
@@ -25,8 +27,8 @@ async function removeAccount(fd: FormData) {
 
 const badge = { healthy: "bg-green-100 text-green-700", watch: "bg-amber-100 text-amber-700", "at-risk": "bg-red-100 text-red-700" };
 
-export default async function Accounts({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const { q } = await searchParams;
+export default async function Accounts({ searchParams }: { searchParams: Promise<{ q?: string; error?: string }> }) {
+  const { q, error: err } = await searchParams;
   const supabase = await createClient();
   let query = supabase.from("accounts").select("*").order("created_at", { ascending: false });
   if (q) query = query.ilike("name", `%${q.replace(/[%_]/g, "")}%`);
@@ -35,6 +37,7 @@ export default async function Accounts({ searchParams }: { searchParams: Promise
   return (
     <>
       <h1 className="text-3xl font-bold">Accounts</h1>
+      {err && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">The account could not be saved. Please try again.</p>}
       <form action={addAccount} className="mt-6 grid gap-3 rounded-2xl bg-white p-6 shadow md:grid-cols-4">
         <input name="name" required placeholder="Account name" className={f} />
         <input name="contact_email" type="email" placeholder="Contact email" className={f} />

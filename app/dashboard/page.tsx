@@ -4,7 +4,7 @@ import { healthScore, riskLevel, type Account } from "@/lib/health";
 
 export default async function Overview() {
   const supabase = await createClient();
-  const { data } = await supabase.from("accounts").select("*").order("created_at", { ascending: false });
+  const { data, error } = await supabase.from("accounts").select("*").order("created_at", { ascending: false });
   const accounts = (data ?? []) as Account[];
   const scored = accounts.map((a) => ({ a, s: healthScore(a) }));
   const atRisk = scored.filter((x) => riskLevel(x.s) === "at-risk");
@@ -15,6 +15,7 @@ export default async function Overview() {
   return (
     <>
       <h1 className="text-3xl font-bold">Overview</h1>
+      {error && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">Account data could not be loaded. Please try again.</p>}
       <div className="mt-6 grid gap-4 md:grid-cols-4">
         {cards.map(([l, v]) => <div key={l} className="rounded-2xl bg-white p-6 shadow"><p className="text-sm text-slate-500">{l}</p><p className="mt-1 text-3xl font-bold">{v}</p></div>)}
       </div>
