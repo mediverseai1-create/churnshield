@@ -11,7 +11,7 @@ export default async function Overview() {
   const arr = accounts.reduce((t, a) => t + Number(a.arr), 0);
   const arrRisk = atRisk.reduce((t, x) => t + Number(x.a.arr), 0);
   const avg = scored.length ? Math.round(scored.reduce((t, x) => t + x.s, 0) / scored.length) : 0;
-  const cards = [["Accounts", String(accounts.length)], ["Total ARR", `$${arr.toLocaleString()}`], ["Average health", scored.length ? `${avg}%` : "None"], ["ARR at risk", `$${arrRisk.toLocaleString()}`]];
+  const cards = [["Accounts", String(accounts.length)], ["Total ARR", `$${arr.toLocaleString()}`], ["Average health", scored.length ? `${avg}%` : "No data"], ["ARR at risk", `$${arrRisk.toLocaleString()}`]];
   return (
     <>
       <h1 className="text-3xl font-bold">Overview</h1>

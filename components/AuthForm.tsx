@@ -7,12 +7,12 @@ import { createClient } from "@/lib/supabase/client";
 type Mode = "signin" | "signup" | "forgot" | "reset";
 const titles: Record<Mode, string> = { signin: "Sign in to ChurnShield", signup: "Create your account", forgot: "Reset your password", reset: "Choose a new password" };
 
-export default function AuthForm({ mode, configured, initialError }: { mode: Mode; configured: boolean; initialError?: string }) {
+export default function AuthForm({ mode, configured, initialError, confirmed }: { mode: Mode; configured: boolean; initialError?: string; confirmed?: boolean }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState<{ type: "error" | "ok"; text: string } | null>(
-    initialError ? { type: "error", text: initialError === "not_configured" ? "Sign in is temporarily unavailable. Please try again shortly." : "This link is invalid or has expired. Request a new one." } : null
+    initialError ? { type: "error", text: initialError === "not_configured" ? "Sign in is temporarily unavailable. Please try again shortly." : "This link is invalid or has expired. Request a new one." } : confirmed ? { type: "ok", text: "Email confirmed. Sign in to continue." } : null
   );
   const [busy, setBusy] = useState(false);
 

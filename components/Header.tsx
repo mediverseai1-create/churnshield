@@ -36,7 +36,7 @@ export default function Header() {
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur">
       <div className="mx-auto flex h-[58px] max-w-[1240px] items-center justify-between px-5 sm:px-8">
         <Logo />
-        <nav className="hidden items-center gap-10 text-[15px] font-medium text-slate-800 md:flex">
+        <nav className="hidden items-center gap-10 text-[15px] font-medium text-slate-800 lg:flex">
           <Menu label="Platform" href="/platform" items={modules.map((p) => ({ href: `/platform#${p.slug}`, title: p.name, sub: p.tag }))} />
           <Menu label="Solutions" href="/solutions" items={solutions.map((s) => ({ href: `/solutions#${s.id}`, title: s.name, sub: s.line }))} />
           <Link href="/resources" className="hover:text-brand">Resources</Link>
@@ -45,7 +45,7 @@ export default function Header() {
         <div className="flex items-center gap-4 text-[15px] font-medium sm:gap-6">
           <Link href="/signup" className="hidden sm:block">Create account</Link>
           <Link href="/login" className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Sign in</Link>
-          <details className="relative md:hidden">
+          <details className="relative lg:hidden">
             <summary className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg border border-slate-200" aria-label="Menu">
               <svg className="h-5 w-5" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.8"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
             </summary>
